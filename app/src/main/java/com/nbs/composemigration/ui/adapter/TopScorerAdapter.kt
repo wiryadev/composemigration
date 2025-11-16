@@ -8,11 +8,13 @@ import coil3.size.Scale
 import com.nbs.composemigration.databinding.ItemScorerBinding
 import com.nbs.composemigration.model.TopScorer
 
-class TopScorerAdapter : RecyclerView.Adapter<TopScorerAdapter.TopScorerViewHolder>() {
+class TopScorerAdapter(
+    private val onClick: (Int) -> Unit
+) : RecyclerView.Adapter<TopScorerAdapter.TopScorerViewHolder>() {
 
     private var scorers: List<TopScorer> = emptyList()
 
-    class TopScorerViewHolder(
+    inner class TopScorerViewHolder(
         val binding: ItemScorerBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
@@ -28,6 +30,10 @@ class TopScorerAdapter : RecyclerView.Adapter<TopScorerAdapter.TopScorerViewHold
             }
 
             binding.ivClubLogo.load(scorer.club.logoUrl)
+
+            binding.root.setOnClickListener {
+                onClick(scorer.id)
+            }
         }
     }
 

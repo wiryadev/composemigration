@@ -1,5 +1,6 @@
 package com.nbs.composemigration
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -13,6 +14,7 @@ import com.nbs.composemigration.databinding.ActivityMainBinding
 import com.nbs.composemigration.model.topScorers
 import com.nbs.composemigration.ui.adapter.TopScorerAdapter
 import com.nbs.composemigration.ui.adapter.VerticalSpaceItemDecoration
+import com.nbs.composemigration.ui.detail.DetailActivity
 
 class MainActivity : ComponentActivity() {
 
@@ -35,7 +37,12 @@ class MainActivity : ComponentActivity() {
         }
 
         binding.rvScorer.layoutManager = LinearLayoutManager(this)
-        val adapter = TopScorerAdapter()
+        val adapter = TopScorerAdapter {
+            startActivity(
+                Intent(this, DetailActivity::class.java)
+                    .putExtra(DetailActivity.EXTRA_SCORER_ID, it)
+            )
+        }
         binding.rvScorer.adapter = adapter
 
         val spacingInDp = 8
